@@ -30,4 +30,5 @@ Rules:
 - **Length.** About 200 spoken characters per minute. Text-heavy pages run about 350–500 characters, figure and table pages about 180–300. The total should come to roughly 70–80% of the talk length, leaving room for pauses and questions.
 - **Honesty.** Mark illustrative numbers as made up. State the paper's own limitations separately from your critique. Where the slide simplifies something, such as a condition the theorem needs, the script says the precise version.
 - **Derivation and worked-number pages.** Read each step in words and say why it is allowed ("logistic 损失是凸的，所以可以用 Jensen"). For a worked example, say the inputs are made up, then walk each scenario: the arithmetic, the result, and what it means. Mark your own interpretations ("论文说借鉴多任务学习，我的理解是……").
+- **Searched facts.** Facts from step 3's research (venue, code link, follow-up work) are said as found, not as the paper's own words: "这篇之后，xx 年 yy 会议上的 zz 工作……". Keep the facts JSON `fact_id`s out of the spoken text, but make sure each follow-up item in the script exists in that file.
 - **Keep it in sync.** Every time the slides change, update the affected sections and the time table.

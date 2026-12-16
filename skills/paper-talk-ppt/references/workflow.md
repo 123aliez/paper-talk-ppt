@@ -8,8 +8,11 @@
 python3 $K/paper_assets.py inventory paper.pdf          # captions per page, images/drawings counts
 python3 $S/source_to_md.py paper.pdf                     # ppt-master markdown + extracted raster images
 python3 $S/project_manager.py init <name>
-python3 $S/project_manager.py import-sources projects/<name>_<date> paper.md ...
+# step 3 (topic-research, ppt-master stage) writes projects/<short>_research.md + .facts.json first;
+python3 $S/project_manager.py import-sources projects/<name>_<date> paper.md projects/<short>_research.md projects/<short>_research.facts.json
 ```
+
+Research brief for step 3, in the stage's own `## Research Brief` format: baseline = the paper PDF; gaps = venue/year, official code, follow-up work (last 1–2 years); outcome = a paper talk. Query with the paper title (and first author's surname if the title is generic). Good sources: the venue's proceedings page, DBLP, the arXiv listing, the official GitHub repo, Semantic Scholar or Google Scholar "cited by" lists, then the follow-up papers' own pages.
 
 The markdown is good for prose and terrible for tables. Read numbers from renders, not from it.
 

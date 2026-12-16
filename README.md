@@ -6,6 +6,7 @@ A Claude Code skill that turns a research paper PDF into an editable PPTX for a 
 - Gives a real framework figure its own page; experiment pages put the original table on the left and 2–3 short points on the right.
 - Text pages carry real content. An autofit pass enlarges text to fill each card, so slides don't look machine-made.
 - Adds a derivation page after the main theorem and a worked-numbers page after the key loss/regularizer.
+- Only the PDF is needed: the official venue, code link and recent follow-up work are looked up online via ppt-master's topic-research (paper title only as the query).
 - Uses Microsoft YaHei throughout, native Office Math formulas, and native tables.
 
 ## Dependencies

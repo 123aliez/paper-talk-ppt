@@ -40,7 +40,7 @@ Plan roughly 2 minutes per page; a 60-minute talk is about 28–30 pages (30 onc
 | Part 02 框架 / 核心思路 | 1 | the framework figure, or the core-idea figure, alone on its page |
 | Part 03 理论 / 方法 | 6–12 | rich text pages; theorem figure crops; native formulas with plain-language reading; plus the two companion pages below |
 | Part 04/05 实验 | 5–8 | setup (native table), then one page per result table or figure |
-| Part 06 局限与启发 | 2–3 | limitations (the paper's own plus yours), follow-up work, discussion questions, summary |
+| Part 06 局限与启发 | 2–3 | limitations (the paper's own plus yours), follow-up work (from step 3's research, not memory), discussion questions, summary |
 | Q&A | 1 | thanks, paper and code links |
 
 ### Companion pages for the key formulas
@@ -57,15 +57,21 @@ Follow ppt-master's Default Generate route. This skill adds the steps marked ★
 
 1. ★ **Inventory the paper.** Run `python3 scripts/paper_assets.py inventory paper.pdf` to list every Figure and Table caption with its page. A page with a caption but `images=0` holds a vector figure or table, so crop it rather than relying on extracted images. Decide where each figure goes (rule 1), and whether a real framework figure exists (rule 2).
 2. ★ **If a reference deck was given, render it and extract its style** (`references/style.md`).
-3. Run ppt-master: `source_to_md` → `project_manager init/import-sources` → `design_spec.md` + `spec_lock.md`.
-4. ★ **Crop the tables and figure parts** with `paper_assets.py rules/crop/stack`. Look at every PNG. Register each one in spec §VIII and in the `images` list of `spec_lock`.
-5. ★ **Generate the pages with `scripts/deck_kit.py`.** Write one small per-project generator script that calls these builders: `cover`, `toc`, `figure_page`, `figure_pair_page`, `table_page`, `cards_page`, `numbered_rows_page`, `steps_page`, `derivation_page`, `worked_example_page`, `qa`, or custom groups through `Deck.page`. Keep that script, so later revisions are a rerun, not a rewrite.
-6. Run compact and stamp, then the checker (early stage), fix, and run it again (final stage, `--json`). Then `finalize_svg`, then `svg_to_pptx --native-charts-and-tables --no-notes`.
-7. ★ **Look at the result.** Render `svg_final/` and read the contact sheets: overlaps, tiny tables, split numbers, empty-looking text pages. A clean checker run doesn't mean the slide looks good.
-8. ★ **Write the speaker script `.md`** from the final pages, then copy the PPTX and the script next to the paper.
+3. ★ **Fill the external gaps with ppt-master's topic-research.** Users usually hand over only the PDF, and a paper talk needs three facts the PDF often lacks or can't know. After reading the paper, always count them as gaps for a paper talk and run ppt-master's `workflows/stages/topic-research.md`:
+   - the official venue and year (an arXiv PDF may not say where it was published);
+   - the official code or project page, if the paper doesn't link it;
+   - the main follow-up work of the last one or two years (papers that cite, extend or challenge it), for the 局限与启发 page.
+
+   Search with the paper title only; never put the user's name or files in a query. Keep a fact only when it matches the PDF (same title and authors). Follow-up work is listed only with real titles, venues and years from the facts JSON; don't fill the page from memory. Skip this step when the user says to use only the paper or not to go online. When no search tool is available, build from the PDF and say in the delivery note which of the three were not checked.
+4. Run ppt-master: `source_to_md` → `project_manager init/import-sources` (import the research `.md` + `.facts.json` pair together with the paper) → `design_spec.md` + `spec_lock.md`.
+5. ★ **Crop the tables and figure parts** with `paper_assets.py rules/crop/stack`. Look at every PNG. Register each one in spec §VIII and in the `images` list of `spec_lock`.
+6. ★ **Generate the pages with `scripts/deck_kit.py`.** Write one small per-project generator script that calls these builders: `cover`, `toc`, `figure_page`, `figure_pair_page`, `table_page`, `cards_page`, `numbered_rows_page`, `steps_page`, `derivation_page`, `worked_example_page`, `qa`, or custom groups through `Deck.page`. Keep that script, so later revisions are a rerun, not a rewrite.
+7. Run compact and stamp, then the checker (early stage), fix, and run it again (final stage, `--json`). Then `finalize_svg`, then `svg_to_pptx --native-charts-and-tables --no-notes`.
+8. ★ **Look at the result.** Render `svg_final/` and read the contact sheets: overlaps, tiny tables, split numbers, empty-looking text pages. A clean checker run doesn't mean the slide looks good.
+9. ★ **Write the speaker script `.md`** from the final pages, then copy the PPTX and the script next to the paper.
 
 ## Revising after feedback
 
-Users will ask for changes such as "more detail on text pages", "bigger images" or "don't say 图2". Change the generator script and rerun steps 6–7. Then **update the speaker script to match the new pages**. The script goes stale silently, and users notice. Before a restructure, move the previous SVGs, spec files and export into `backup/`.
+Users will ask for changes such as "more detail on text pages", "bigger images" or "don't say 图2". Change the generator script and rerun steps 7–8. Then **update the speaker script to match the new pages**. The script goes stale silently, and users notice. Before a restructure, move the previous SVGs, spec files and export into `backup/`.
 
 **Inserting a page** (e.g. "正则项单独开一页，放在部件 2 之后"): bump `total`, then either regenerate with the new numbering or call `deck_kit.shift_pages(out_dir, start=N, by=1, total=new_total)` and write the new `NN_*.svg`. Then update everything that counts pages: TOC page ranges if any, `spec_lock` page_rhythm and page_visualizations, design_spec §I page count and the slide sections, the script's page headings, time table (keep the total at the talk length) and the hand-off sentence at the end of the previous page's section ("下一页我们代几个数字进去").
