@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: no-framework-figure
+expected_outcome: |
+  For a paper whose figures do not include a model/pipeline architecture diagram, the deck does not
+  label any figure as the framework; it either gives a core-idea figure its own page under a
+  content-based title or draws the method flow itself, and says so. About 10 pages, original
+  figures/tables, separate speaker script .md. (Needs a suitable paper.pdf placed in files/.)

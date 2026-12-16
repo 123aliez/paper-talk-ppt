@@ -1,0 +1,13 @@
+{
+  "name": "paper-talk-ppt",
+  "owner": {
+    "name": "123aliez"
+  },
+  "plugins": [
+    {
+      "name": "paper-talk-ppt",
+      "source": "./",
+      "description": "论文讲解 PPT（原图原表 + 独立讲稿 md），基于 ppt-master"
+    }
+  ]
+}

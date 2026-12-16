@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: qmf-style-60min
+expected_outcome: |
+  A ~28-page editable PPTX in the navy/orange reference style plus a page-by-page speaker script .md.
+  All three paper figures appear as original images; experiment pages show original table screenshots
+  on the left with 2-3 short points on the right (very wide tables full-width with points below);
+  Figure 2 is presented as a core-idea figure, not mislabelled as a model framework; text-only pages
+  are substantive; no "图2/Table 3" style references in titles; numbers match the paper.

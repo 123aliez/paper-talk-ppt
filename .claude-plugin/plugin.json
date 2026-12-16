@@ -1,0 +1,10 @@
+{
+  "name": "paper-talk-ppt",
+  "description": "Build a paper-explanation deck (论文讲解 / 论文精读 / 组会汇报 / paper report / journal club PPT) from a research paper PDF, plus a separate speaker script in Markdown. The deck shows the paper's original figures and table screenshots, and it reads like a slide deck a grad student made by hand. Use this whenever the user wants to present, explain, or report on an academic paper with slides — e.g. \"帮我做一个论文讲解的ppt\", \"组会要讲这篇论文\", \"paper reading slides for this PDF\", \"参照这个ppt的风格做论文汇报\" — even if they don't say \"skill\" or name a style. It runs on top of the ppt-master workflow, which must be installed.",
+  "version": "1.1.0",
+  "author": {
+    "name": "123aliez"
+  },
+  "repository": "https://github.com/123aliez/paper-talk-ppt",
+  "license": "MIT"
+}
